@@ -4,11 +4,10 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
+import { Volume2, VolumeX } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import heroPoster from "../../assets/herovideo-poster.jpg";
-import heroVideo from "../../assets/herovideo.mp4";
-import heroPoster2 from "../../assets/herovideo-2-poster.jpg";
-import heroVideo2 from "../../assets/herovideo-2.mp4";
+import heroPoster from "../../assets/hero-whatsapp-poster.jpg";
+import heroVideo from "../../assets/WhatsApp Video 2026-11-20 at 15.55.29.mp4";
 import { brand } from "../../data/resort";
 import { scrollToId } from "../../utils/helpers";
 import { easeLuxury, easeOutExpo } from "../../utils/motion";
@@ -21,12 +20,6 @@ const HERO_VIDEOS = [
     poster: heroPoster,
     label: "Retreat film",
   },
-  // {
-  //   id: "mmr-ad",
-  //   src: heroVideo2,
-  //   poster: heroPoster2,
-  //   label: "MMR film",
-  // },
 ];
 
 export default function Hero() {
@@ -34,6 +27,7 @@ export default function Hero() {
   const videoRefs = useRef([]);
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
+  const [muted, setMuted] = useState(true);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
@@ -63,6 +57,22 @@ export default function Hero() {
     });
   }, [active]);
 
+  useEffect(() => {
+    videoRefs.current.forEach((el, i) => {
+      if (!el) return;
+      el.muted = muted;
+      if (!muted) el.volume = 1;
+      if (!muted && i === active && el.paused) {
+        const play = el.play();
+        if (play?.catch) play.catch(() => {});
+      }
+    });
+  }, [muted, active]);
+
+  const toggleMute = useCallback(() => {
+    setMuted((current) => !current);
+  }, []);
+
   const onEnded = useCallback(() => {
     goTo(active + 1);
   }, [active, goTo]);
@@ -84,8 +94,9 @@ export default function Hero() {
               videoRefs.current[i] = el;
             }}
             className="absolute inset-0 h-full w-full object-cover [transform:translateZ(0)] [backface-visibility:hidden]"
-            muted
+            muted={muted}
             playsInline
+            loop={HERO_VIDEOS.length < 2}
             autoPlay={i === 0}
             preload="auto"
             poster={clip.poster}
@@ -174,6 +185,20 @@ export default function Hero() {
             >
               Explore the Retreat
             </MagneticButton>
+            <button
+              type="button"
+              onClick={toggleMute}
+              aria-pressed={!muted}
+              aria-label={muted ? "Unmute video" : "Mute video"}
+              className="inline-flex items-center gap-2 rounded-sm border border-foam/40 bg-ink/30 px-5 py-3.5 text-[13px] font-medium uppercase tracking-[0.12em] text-foam backdrop-blur-sm transition-colors duration-500 hover:border-foam/70 hover:bg-foam/10"
+            >
+              {muted ? (
+                <VolumeX className="size-4" strokeWidth={1.75} aria-hidden />
+              ) : (
+                <Volume2 className="size-4" strokeWidth={1.75} aria-hidden />
+              )}
+              {muted ? "Unmute" : "Mute"}
+            </button>
           </motion.div>
         </div>
       </motion.div>
