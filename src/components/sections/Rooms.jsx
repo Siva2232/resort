@@ -5,7 +5,7 @@ import {
   rooms,
   tariff,
 } from "../../data/resort";
-import { formatPrice, scrollToId } from "../../utils/helpers";
+import { scrollToId } from "../../utils/helpers";
 import { easeLuxury, easeOutExpo } from "../../utils/motion";
 import ImageCarousel from "../ui/ImageCarousel";
 import ClipReveal from "../ui/ClipReveal";
@@ -13,89 +13,90 @@ import MagneticButton from "../ui/MagneticButton";
 import SectionHeader from "../ui/SectionHeader";
 import SectionReveal from "../ui/SectionReveal";
 
-function PriceBlock({
-  regularPrice,
-  price,
-  priceLabel = "/ night",
-  dark = false,
-  size = "md",
-}) {
-  const cutOff = Math.max(0, (regularPrice || 0) - (price || 0));
-  const priceClass =
-    size === "lg"
-      ? "text-2xl md:text-3xl"
-      : size === "sm"
-        ? "text-xl md:text-[1.65rem]"
-        : "text-2xl md:text-[1.65rem]";
-
-  return (
-    <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
-      {regularPrice > price && (
-        <div>
-          <p
-            className={`text-[10px] font-medium uppercase tracking-[0.16em] ${
-              dark ? "text-seafoam/55" : "text-ink/40"
-            }`}
-          >
-            Regular tariff
-          </p>
-          <p
-            className={`mt-1 font-display text-lg line-through decoration-2 ${
-              dark
-                ? "text-foam/35 decoration-foam/25"
-                : "text-ink/30 decoration-ink/20"
-            }`}
-          >
-            {formatPrice(regularPrice)}
-          </p>
-        </div>
-      )}
-      <div>
-        <p
-          className={`text-[10px] font-medium uppercase tracking-[0.16em] ${
-            dark ? "text-brass-light" : "text-seafoam-deep"
-          }`}
-        >
-          Offer tariff
-        </p>
-        <p
-          className={`mt-1 font-display ${priceClass} ${
-            dark ? "text-brass-light" : "text-ink"
-          }`}
-        >
-          {formatPrice(price)}
-          {priceLabel && (
-            <span
-              className={`ml-2 font-sans text-sm font-light tracking-normal ${
-                dark ? "text-seafoam/55" : "text-ink/45"
-              }`}
-            >
-              {priceLabel}
-            </span>
-          )}
-        </p>
-      </div>
-      {cutOff > 0 && (
-        <span
-          className={`mb-1 shrink-0 rounded-sm px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em] ${
-            dark
-              ? "bg-brass/20 text-brass-light"
-              : "bg-seafoam/60 text-ink/70"
-          }`}
-        >
-          {formatPrice(cutOff)} off
-        </span>
-      )}
-    </div>
-  );
-}
+// Prices hidden — restore PriceBlock when rates should show again.
+// function PriceBlock({
+//   regularPrice,
+//   price,
+//   priceLabel = "/ night",
+//   dark = false,
+//   size = "md",
+// }) {
+//   const cutOff = Math.max(0, (regularPrice || 0) - (price || 0));
+//   const priceClass =
+//     size === "lg"
+//       ? "text-2xl md:text-3xl"
+//       : size === "sm"
+//         ? "text-xl md:text-[1.65rem]"
+//         : "text-2xl md:text-[1.65rem]";
+//
+//   return (
+//     <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
+//       {regularPrice > price && (
+//         <div>
+//           <p
+//             className={`text-[10px] font-medium uppercase tracking-[0.16em] ${
+//               dark ? "text-seafoam/55" : "text-ink/40"
+//             }`}
+//           >
+//             Regular tariff
+//           </p>
+//           <p
+//             className={`mt-1 font-display text-lg line-through decoration-2 ${
+//               dark
+//                 ? "text-foam/35 decoration-foam/25"
+//                 : "text-ink/30 decoration-ink/20"
+//             }`}
+//           >
+//             {formatPrice(regularPrice)}
+//           </p>
+//         </div>
+//       )}
+//       <div>
+//         <p
+//           className={`text-[10px] font-medium uppercase tracking-[0.16em] ${
+//             dark ? "text-brass-light" : "text-seafoam-deep"
+//           }`}
+//         >
+//           Offer tariff
+//         </p>
+//         <p
+//           className={`mt-1 font-display ${priceClass} ${
+//             dark ? "text-brass-light" : "text-ink"
+//           }`}
+//         >
+//           {formatPrice(price)}
+//           {priceLabel && (
+//             <span
+//               className={`ml-2 font-sans text-sm font-light tracking-normal ${
+//                 dark ? "text-seafoam/55" : "text-ink/45"
+//               }`}
+//             >
+//               {priceLabel}
+//             </span>
+//           )}
+//         </p>
+//       </div>
+//       {cutOff > 0 && (
+//         <span
+//           className={`mb-1 shrink-0 rounded-sm px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em] ${
+//             dark
+//               ? "bg-brass/20 text-brass-light"
+//               : "bg-seafoam/60 text-ink/70"
+//           }`}
+//         >
+//           {formatPrice(cutOff)} off
+//         </span>
+//       )}
+//     </div>
+//   );
+// }
 
 function TariffCard({ option, index }) {
   const reduce = useReducedMotion();
   const isPremium = option.id === "complete-resort";
-  const priceLabel =
-    option.id === "complete-resort" ? "per booking" : "per night";
-  const cutOff = option.regularPrice - option.price;
+  // const priceLabel =
+  //   option.id === "complete-resort" ? "per booking" : "per night";
+  // const cutOff = option.regularPrice - option.price;
 
   return (
     <motion.article
@@ -138,7 +139,7 @@ function TariffCard({ option, index }) {
               {option.name}
             </h3>
           </div>
-          {cutOff > 0 && (
+          {/* {cutOff > 0 && (
             <span
               className={`shrink-0 rounded-sm px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.12em] ${
                 isPremium
@@ -148,7 +149,7 @@ function TariffCard({ option, index }) {
             >
               {formatPrice(cutOff)} off
             </span>
-          )}
+          )} */}
         </div>
 
         <div
@@ -156,6 +157,7 @@ function TariffCard({ option, index }) {
             isPremium ? "border-white/10" : "border-ink/8"
           }`}
         >
+          {/* Price block hidden
           <div>
             <p
               className={`text-[10px] font-medium uppercase tracking-[0.16em] ${
@@ -197,6 +199,13 @@ function TariffCard({ option, index }) {
               {priceLabel}
             </p>
           </div>
+          */}
+          <MagneticButton
+            variant={isPremium ? "ghost" : "outline"}
+            onClick={() => scrollToId("#booking-form")}
+          >
+            Book Enquire
+          </MagneticButton>
         </div>
       </div>
     </motion.article>
@@ -209,12 +218,13 @@ export default function Rooms() {
       <div className="section-shell">
         <SectionReveal>
           <SectionHeader
-            eyebrow="Room tariff"
-            title={tariff.title}
-            description={tariff.greeting.lines.join(" ")}
+            eyebrow="Stay"
+            title="Our Stays"
+            description="Warm greetings from Mount Misty Retreat. We are delighted to welcome you to our retreat."
           />
           <div className="mt-6 max-w-2xl border-l-2 border-seafoam-deep pl-5">
             <p className="font-display text-lg text-ink">{tariff.greeting.salutation}</p>
+            {/* Tariff copy hidden while prices are off the site
             {tariff.greeting.lines.map((line) => (
               <p
                 key={line}
@@ -223,6 +233,14 @@ export default function Rooms() {
                 {line}
               </p>
             ))}
+            */}
+            <p className="mt-2 text-base font-light leading-relaxed text-ink/60">
+              Warm greetings from Mount Misty Retreat.
+            </p>
+            <p className="mt-2 text-base font-light leading-relaxed text-ink/60">
+              We are delighted to welcome you to our retreat. Enquire with us to
+              plan your stay.
+            </p>
           </div>
         </SectionReveal>
 
@@ -233,12 +251,16 @@ export default function Rooms() {
                 Accommodation options
               </p>
               <p className="mt-2 max-w-lg text-sm font-light leading-relaxed text-ink/55">
-                Special offer tariffs with regular rates shown crossed out —
-                savings listed on each option.
+                {/* Special offer tariffs with regular rates shown crossed out —
+                savings listed on each option. */}
+                Choose a stay and enquire with us to book.
               </p>
             </div>
-            <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-ink/40">
+            {/* <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-ink/40">
               Prices in INR · {accommodationOptions.length} options
+            </p> */}
+            <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-ink/40">
+              {accommodationOptions.length} options
             </p>
           </div>
 
@@ -258,7 +280,9 @@ export default function Rooms() {
           </div>
 
           <ul className="mt-6 space-y-2 rounded-sm border border-ink/8 bg-white/50 px-5 py-4">
-            {tariff.notes.map((note) => (
+            {tariff.notes
+              .filter((note) => !/rates/i.test(note))
+              .map((note) => (
               <li
                 key={note}
                 className="text-xs font-light leading-relaxed text-ink/50"
@@ -317,16 +341,16 @@ export default function Rooms() {
                     </p>
 
                     <div className="mt-10 flex flex-wrap items-end gap-6 border-t border-ink/10 pt-8">
-                      <PriceBlock
+                      {/* <PriceBlock
                         regularPrice={room.regularPrice}
                         price={room.price}
                         size="lg"
-                      />
+                      /> */}
                       <MagneticButton
                         variant="outline"
                         onClick={() => scrollToId("#booking-form")}
                       >
-                        Enquire
+                        Book Enquire
                       </MagneticButton>
                     </div>
                   </motion.div>
@@ -352,18 +376,18 @@ export default function Rooms() {
                 <p className="mt-3 text-sm font-light leading-relaxed text-ink/55">
                   {booking.subtitle}
                 </p>
-                <div className="mt-8 border-t border-ink/10 pt-6">
+                {/* <div className="mt-8 border-t border-ink/10 pt-6">
                   <PriceBlock
                     regularPrice={booking.regularPrice}
                     price={booking.price}
                   />
-                </div>
-                <div className="mt-6">
+                </div> */}
+                <div className="mt-6 border-t border-ink/10 pt-6">
                   <MagneticButton
                     variant="outline"
                     onClick={() => scrollToId("#booking-form")}
                   >
-                    Enquire
+                    Book Enquire
                   </MagneticButton>
                 </div>
               </article>

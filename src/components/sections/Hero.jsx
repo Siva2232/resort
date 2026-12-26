@@ -6,8 +6,8 @@ import {
 } from "framer-motion";
 import { Volume2, VolumeX } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import heroPoster from "../../assets/hero-whatsapp-poster.jpg";
-import heroVideo from "../../assets/WhatsApp Video 2026-11-20 at 15.55.29.mp4";
+import heroPoster from "../../assets/mmr-hero-poster.jpg";
+import heroVideo from "../../assets/mmr-hero.mp4";
 import { brand } from "../../data/resort";
 import { scrollToId } from "../../utils/helpers";
 import { easeLuxury, easeOutExpo } from "../../utils/motion";

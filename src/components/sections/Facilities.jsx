@@ -12,7 +12,6 @@ import {
   propertyAmenities,
   tariff,
 } from "../../data/resort";
-import { formatPrice } from "../../utils/helpers";
 import { easeOutExpo } from "../../utils/motion";
 import SectionReveal from "../ui/SectionReveal";
 
@@ -35,6 +34,7 @@ function ExtraRow({ extra }) {
           <span className="text-seafoam/50">{extra.note}</span>
         )}
       </span>
+      {/* Prices hidden
       <span
         className={`shrink-0 text-sm font-medium ${
           isFree ? "bg-seafoam/20 px-2 py-0.5 text-seafoam" : "font-display text-sand"
@@ -44,6 +44,12 @@ function ExtraRow({ extra }) {
           ? "Free"
           : `+${formatPrice(extra.price)}${extra.unit || ""}`}
       </span>
+      */}
+      {isFree && (
+        <span className="shrink-0 bg-seafoam/20 px-2 py-0.5 text-sm font-medium text-seafoam">
+          Free
+        </span>
+      )}
     </li>
   );
 }
@@ -167,7 +173,9 @@ export default function Facilities() {
 
         <SectionReveal delay={0.18}>
           <ul className="mt-10 space-y-1.5 text-center">
-            {tariff.notes.map((note) => (
+            {tariff.notes
+              .filter((note) => !/rates/i.test(note))
+              .map((note) => (
               <li
                 key={note}
                 className="text-xs font-light italic text-seafoam/50"
